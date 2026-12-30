@@ -10,7 +10,7 @@ import sys
 import numpy as np
 
 from gridhf import Grid, scf
-from props import PG, Sp, Sr, ft, props
+from props import PG, Sp, Sr, ft, leg_moments, nodal, props
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 fallas = 0
@@ -39,7 +39,20 @@ for l, n in ((0, "2s"), (1, "2p")):
     o = props(g, scf(g, l))
     d = (scf(Grid(2. + h, 5.), l)["E"] - scf(Grid(2. - h, 5.), l)["E"]) / (2 * h)
     revisa(f"dE/dRc, 1s^2 {n}", d, -4 * np.pi * 4 * 5 * o["rhoRc"], 1e-4)
-print("4. Contra la malla radial (datos/malla)")
+print("4. P_out(2s) contra la integral del orbital interpolado, V0 = 5")
+x, p = np.polynomial.legendre.leggauss(28)
+for R in (2., 10.):
+    g = Grid(R, 5.)
+    s = scf(g, 0)
+    r, P = nodal(g, s["c2"])
+    M = leg_moments(g.n)
+    fuera = 0
+    for e in range(len(g.b) - 1):
+        if g.b[e] >= R - 1e-9:
+            u = np.polynomial.legendre.legval(x, M @ P[e * (g.n - 1):e * (g.n - 1) + g.n])
+            fuera += (g.b[e + 1] - g.b[e]) / 2 * (p @ u ** 2)
+    revisa(f"Rc = {R:g}: P_out / integral", props(g, s)["pout2"] / fuera, 1, 1e-6)
+print("5. Contra la malla radial (datos/malla)")
 for V0 in (5, 1):
     m = json.load(open(os.path.join(AQUI, "..", "..", "datos", "malla", f"barrido_V0_{V0}.json")))
     for l, n in ((0, "2s"), (1, "2p")):

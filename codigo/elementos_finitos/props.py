@@ -43,7 +43,7 @@ def props(g, s):
     r, P1 = nodal(g, c1); _, P2 = nodal(g, c2)
     if g.Rc is not None:
         i = np.argmin(abs(r - g.Rc)); o['rhoRc'] = (2 * P1[i] ** 2 + P2[i] ** 2) / (4 * np.pi * g.Rc ** 2)
-        o['pout2'] = np.sum(c2[g.r > g.Rc * (1 + 1e-9)] ** 2); o['pout1'] = np.sum(c1[g.r > g.Rc * (1 + 1e-9)] ** 2)
+        o['pout2'] = c2 ** 2 @ g.fuera; o['pout1'] = c1 ** 2 @ g.fuera
     from numpy.polynomial import polynomial as Pl
     M = leg_moments(g.n); h = (g.b[1] - g.b[0]) / 2
     def slope(P): # P'(0)

@@ -42,18 +42,18 @@ class Grid:
         x, w, d = gll(n)
         b = breakpoints(Rc, rmax); ne = len(b) - 1
         N = ne * (n - 1) + 1
-        r = np.zeros(N); W = np.zeros(N); K = np.zeros((N, N)); Vw = np.zeros(N)
+        r = np.zeros(N); W = np.zeros(N); K = np.zeros((N, N)); fuera = np.zeros(N)
         for e in range(ne):
             h = (b[e + 1] - b[e]) / 2; ix = np.arange(e * (n - 1), e * (n - 1) + n)
             r[ix] = b[e] + h * (x + 1); W[ix] += h * w
             K[np.ix_(ix, ix)] += d.T @ np.diag(w) @ d / h
-            if Rc is not None and b[e] >= Rc - 1e-12: Vw[ix] += V0 * h * w
-        Vw /= W
+            if Rc is not None and b[e] >= Rc - 1e-12: fuera[ix] += h * w
+        fuera /= W   # parte del peso de cada nodo que queda en r > Rc (en la pared, solo la del elemento de fuera)
         i = slice(1, -1)
         s.b, s.n = b, n
         s.r, s.w = r[i], W[i]; sw = np.sqrt(s.w)
         s.T = 0.5 * K[i, i] / np.outer(sw, sw)
-        s.Vw = Vw[i]
+        s.fuera = fuera[i]; s.Vw = V0 * s.fuera
         s.G = []
         for k in (0, 1):
             inv = np.linalg.inv(2 * s.T + np.diag(k * (k + 1) / s.r ** 2))
