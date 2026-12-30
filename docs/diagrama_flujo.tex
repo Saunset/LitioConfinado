@@ -170,7 +170,7 @@
 
 % ===================== COMPARACIÓN =====================
 \coordinate (cx) at ($(A.west)!0.5!(C.east)$);
-\node[proceso, text width=24cm, fill=green!6, anchor=north] (comp) at ($(cx |- C.south)+(0,-1.0)$) {\textbf{Comparación (Sección 4.2)}: en cada $R_c$ medimos el error de la base, $\;\Delta E = E_{av}^{\mathrm{STO}} - E_{av}^{\mathrm{malla}} \ge 0$, \;y comparamos cruces de niveles y presión.\\[2pt]
+\node[proceso, text width=24cm, fill=green!6, anchor=north] (comp) at ($(cx |- C.south)+(0,-1.0)$) {\textbf{Comparación (Sección 4.3)}: en cada $R_c$ medimos el error de la base, $\;\Delta E = E_{av}^{\mathrm{STO}} - E_{av}^{\mathrm{malla}} \ge 0$, \;y comparamos cruces de niveles y presión.\\[2pt]
 {\footnotesize Comprobación independiente (Ap.~D.7): la misma base STO evaluada con integrales en la malla reproduce las energías del programa STO.}};
 
 \draw[flecha] (fin.south) -- (fin.south |- comp.north);

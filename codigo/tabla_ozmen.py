@@ -7,7 +7,7 @@ Uso:
            --malla ../datos/malla/barrido_V0_1.json ../datos/malla/barrido_V0_5.json
 
 Sin --malla se imprime la tabla sin la columna de la malla. Al final imprime, como
-comentarios, las diferencias con el limite que se citan en el texto de la Seccion 4.2.
+comentarios, las diferencias con el limite que se citan en el texto de la Seccion 4.3.
 """
 import argparse
 import os
