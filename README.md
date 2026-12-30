@@ -336,8 +336,8 @@ Correspondencia entre figuras y archivos:
 | Figura | Archivo | Contenido |
 |---|---|---|
 | 4.1 | `fig_1_energia_total.png` | Energía del estado base y valores de Özmen *et al.* |
-| 4.2 | `fig_6_error_base.png` | Diferencia con el límite de Hartree-Fock |
-| 4.3 | `fig_2_energias_orbitales.png` | $\varepsilon_{1s}$ y $\varepsilon_{2s}$ |
+| 4.2 | `fig_2_energias_orbitales.png` | $\varepsilon_{1s}$ y $\varepsilon_{2s}$ |
+| 4.3 | `fig_6_error_base.png` | Diferencia con el límite de Hartree-Fock |
 | 4.4 | `fig_3_radio_y_pout.png` | $\langle r\rangle$ y $P_{out}$, con la base y sin ella |
 | 4.5 | `fig_4_optimizacion_zetas.png` | Exponentes óptimos del bloque $s$ |
 | 4.6 | `fig_5_presion_cuantica.png` | Presión por los dos métodos |

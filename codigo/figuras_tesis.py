@@ -13,8 +13,8 @@ coinciden en 1e-5 Hartree.
 
 Figura de la tesis  ->  archivo
   4.1  fig_1_energia_total.png          energia del estado base y Ozmen et al.
-  4.2  fig_6_error_base.png             E_av - E_av(malla), este trabajo y Ozmen et al.
-  4.3  fig_2_energias_orbitales.png     eps_1s y eps_2s
+  4.2  fig_2_energias_orbitales.png     eps_1s y eps_2s
+  4.3  fig_6_error_base.png             E_av - E_av(malla), este trabajo y Ozmen et al.
   4.4  fig_3_radio_y_pout.png           <r> y P_out
   4.5  fig_4_optimizacion_zetas.png     exponentes optimos del bloque s
   4.6  fig_5_presion_cuantica.png       presion: Hellmann-Feynman y diferencias finitas
@@ -309,7 +309,7 @@ def main():
     sets = [(A, V0a)] + ([(Bc, V0b)] if Bc is not None else [])
     ncol = len(sets)
 
-    # ---- Fig 4.3: energias orbitales ----
+    # ---- Fig 4.2: energias orbitales ----
     fig, axs = plt.subplots(1, ncol, figsize=(5.5 * ncol, 4.5), squeeze=False)
     for ax, (D, V0) in zip(axs[0], sets):
         ax.plot(D["Rc"], D["eps1s_2s"], "o-", color="darkred", ms=4, label=r"$\varepsilon_{1s}$")
@@ -366,7 +366,7 @@ def main():
         for f in (fig_excitacion, fig_entropia_momentos, fig_suma_entropias):
             f(sets, ef, a.dir)
 
-    # ---- Fig 4.2: error de la base ----
+    # ---- Fig 4.3: error de la base ----
     fig_error_base(sets, cargar_malla(a.malla), a.dir)
 
     # ---- Fig 4.8: mapas 2D de la densidad del electron de valencia ----
