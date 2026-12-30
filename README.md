@@ -1,17 +1,20 @@
 # Átomo de litio confinado: Hartree-Fock con orbitales tipo Slater y en una malla radial
 
-Código, datos y figuras de la tesis de licenciatura
+Código, datos y figuras de la tesis de licenciatura (versión de diciembre de 2026)
 
 > **Estudio de la Estructura Electrónica y Propiedades del Átomo de Litio Confinado mediante el Método de Hartree-Fock**
 > Andrés Valenzuela Leyva — Departamento de Física, Universidad de Sonora (2026).
-> Director de tesis: Dr. Adrian Duarte Alcaraz.
+> Director de tesis: Dr. Francisco Adrián Duarte Alcaraz.
 
-El repositorio contiene dos programas independientes que resuelven el mismo problema, el átomo de litio dentro de una cavidad esférica de radio $R_c$ con una barrera de potencial finita de altura $V_0$:
+El repositorio contiene tres programas independientes que resuelven el mismo problema, el átomo de litio dentro de una cavidad esférica de radio $R_c$ con una barrera de potencial finita de altura $V_0$:
 
 | Programa | Carpeta | Qué hace |
 |---|---|---|
 | **Base de STO** | `codigo/litio_confinado_hf.py` | Hartree-Fock-Roothaan con 10 orbitales tipo Slater cuyos exponentes se optimizan en cada radio. Todas las integrales son analíticas. Es el programa principal de la tesis. |
 | **Malla radial** | `codigo/malla/` | Las mismas ecuaciones resueltas sin funciones base, en una malla de puntos radiales. Da el límite de Hartree-Fock y sirve para medir el error de la base. |
+| **Elementos finitos** | `codigo/elementos_finitos/` | Otra solución sin funciones base, con una frontera de elemento justo en la pared. Coincide con la malla en $10^{-5}$ Hartree, también sirve para $R_c < 0.8$ y da los radios donde se cruzan $1s^2 2s$ y $1s^2 2p$. |
+
+La carpeta `codigo/atomos/` tiene aparte los programas para los átomos de helio a neón ([sección 12](#12-átomos-de-helio-a-neón)), que no son parte de la tesis.
 
 Todo está en **unidades atómicas de Hartree** (longitudes en radios de Bohr, energías en Hartree).
 
@@ -30,7 +33,8 @@ Todo está en **unidades atómicas de Hartree** (longitudes en radios de Bohr, e
 9. [Pruebas](#9-pruebas)
 10. [Usar el código desde Python](#10-usar-el-código-desde-python)
 11. [Limitaciones conocidas](#11-limitaciones-conocidas)
-12. [Referencias](#12-referencias)
+12. [Átomos de helio a neón](#12-átomos-de-helio-a-neón)
+13. [Referencias](#13-referencias)
 
 ---
 
@@ -65,7 +69,7 @@ $$
 - radio medio $\langle r\rangle$ y probabilidad de encontrar a cada electrón fuera de la cavidad, $P_{out}$;
 - presión sobre la pared, de dos formas: $P = V_0\,\rho(R_c)$ (teorema de Hellmann-Feynman) y $P = -\frac{1}{4\pi R_c^2}\frac{dE}{dR_c}$ (diferencias finitas);
 - entropías de Shannon en el espacio de posiciones, $S_r$, y de momentos, $S_p$, de cada orbital y de la densidad total, y la desigualdad de Białynicki-Birula y Mycielski, $S_r + S_p \ge 3(1+\ln\pi) \approx 6.434$;
-- la inversión de los niveles $2s$ y $2p$ (con $V_0 = 5$, $1s^2 2p$ queda por debajo de $1s^2 2s$ para $R_c \lesssim 3$ u.a.).
+- la inversión de los niveles $2s$ y $2p$. En el límite de Hartree-Fock, $1s^2 2p$ es la configuración de menor energía solo **entre dos radios**: $0.749 < R_c < 2.788$ u.a. con $V_0 = 5$, y $1.533 < R_c < 2.194$ u.a. con $V_0 = 1$. En cavidades más chicas el orden normal regresa, porque el electrón de valencia ya está fuera. La correlación electrónica, que aquí no se calcula, puede mover estos radios.
 
 ---
 
@@ -78,6 +82,7 @@ codigo/
     litio_confinado_hf.py         PROGRAMA PRINCIPAL (base de STO): integrales, SCF, optimización, barrido
     pruebas.py                    pruebas rápidas del programa (unos segundos)
     figuras_tesis.py              todas las figuras del Capítulo 4
+    partes_energia.py             de dónde viene el aumento de la energía (tabla de la Sec. 4.2)
     tabla_ozmen.py                Tabla 4.2 (malla / STO / Özmen et al.)
     tabla_continuidad.py          Tabla 4.4 (u, u', u'' en la pared)
     tabla_entropias.py            Tabla 4.5 (S_r, S_p y sus sumas)
@@ -90,13 +95,22 @@ codigo/
         et_basis.py               bases grandes con exponentes en progresión geométrica (Tabla 4.3)
         estados_excitados.py      valencia con l arbitraria (1s² 3d, 1s² 4f, ...)
         uhf.py                    Hartree-Fock no restringido (prueba citada en las perspectivas)
+    elementos_finitos/
+        gridhf.py                 PROGRAMA DE ELEMENTOS FINITOS: discretización y SCF
+        props.py                  P_out, <r>, densidad en la pared y entropías
+        cruces.py                 radios donde se cruzan 1s² 2s y 1s² 2p
+        barrido_ef.py             barrido de 96 radios para las líneas de las figuras; escribe un CSV
+        pruebas_ef.py             pruebas de este programa
+    atomos/                       átomos de He a Ne (sección 12; no es parte de la tesis)
 datos/
     litio_V0_5.csv, litio_V0_1.csv        resultados finales con la base de STO
     malla/barrido_V0_5.json, barrido_V0_1.json   resultados de la malla (límite de Hartree-Fock)
+    elementos_finitos/ef_V0_5.csv, ef_V0_1.csv   lo mismo con elementos finitos, en 96 radios
+    atomos/                               datos de los átomos de He a Ne
     sin_pulir_y_logs/                     barridos antes del pulido y bitácoras de las corridas
 figuras/                          las figuras de la tesis (PNG), tal como las genera figuras_tesis.py
 docs/
-    diagrama_flujo.pdf / .png / .tex      diagrama de flujo de los dos programas
+    diagrama_flujo.pdf / .png / .tex      diagrama de flujo de los programas de STO y de la malla
 ```
 
 ---
@@ -235,6 +249,19 @@ El único error es el de discretización: al pasar de $h = 0.02$ a $h = 0.01$ la
 | `estados_excitados.py` | `python estados_excitados.py 2 5 2` | Configuración $1s^2 nl$ con $l$ arbitraria. Argumentos: $l$, $V_0$ y $R_c$ ($\le 0$ = átomo libre). |
 | `uhf.py` | `python uhf.py 5 2` | Hartree-Fock no restringido ($1s\alpha \ne 1s\beta$). Argumentos: $V_0$ y $R_c$ (`0 0` = átomo libre). |
 
+### 6.3 Elementos finitos
+
+La carpeta `codigo/elementos_finitos/` resuelve las mismas ecuaciones con polinomios por tramos (puntos de Gauss-Lobatto). La pared es siempre la frontera entre dos elementos, así que el salto de $u''$ se representa sin error. Se usa para tres cosas: comprobar la malla, dibujar las líneas continuas de las Figuras 4.4, 4.7, 4.10 y 4.11, y encontrar los cruces, uno de los cuales está debajo de los radios del barrido.
+
+```bash
+cd codigo/elementos_finitos
+python cruces.py            # 0.749 y 2.788 (V0 = 5); 1.533 y 2.194 (V0 = 1). ~1 min
+python pruebas_ef.py        # ~1 min
+python barrido_ef.py 5      # escribe datos/elementos_finitos/ef_V0_5.csv, unos minutos
+```
+
+En las leyendas de las figuras, «malla» quiere decir «sin funciones base».
+
 ---
 
 ## 7. Formato de los datos
@@ -248,7 +275,7 @@ Una fila por radio. El sufijo `_2s` se refiere a la configuración $1s^2 2s$ y `
 | `Rc`, `V0` | Radio de la cavidad y altura de la barrera. |
 | `E_2s`, `E_2p` | Energía media de configuración $E_{av}$ (Hartree). |
 | `eps1s_2s`, `eps2s`, `eps1s_2p`, `eps2p` | Energías orbitales. |
-| `conv_2s`, `conv_2p` | `True` si el ciclo SCF convergió. |
+| `conv_2s`, `conv_2p` | `True` si el ciclo SCF cumplió los dos criterios antes de 300 iteraciones. Hay varios `False`; ver la [sección 11](#11-limitaciones-conocidas). |
 | `Pin_1s_*`, `Pout_1s_*`, `Pin_val_*`, `Pout_val_*` | Probabilidad de encontrar al electrón dentro y fuera de la cavidad. |
 | `Pout_tot_*` | Fracción de la carga total fuera de la cavidad, $(2P_{out}^{1s} + P_{out}^{val})/3$. |
 | `r_1s_*`, `r_val_*` | Radio medio $\langle r\rangle$ (u.a.). |
@@ -278,6 +305,10 @@ Estructura: `{"2s": {"<Rc>": {...}, ...}, "2p": {...}}`. Para cada radio:
 | `Sr_1s`, `Sp_1s`, `Sr_nl`, `Sp_nl`, `Sr_tot`, `Sp_tot` | Entropías de Shannon en posiciones y momentos del $1s$, del orbital de valencia y de la densidad total. |
 | `normp_1s`, `normp_nl`, `normp_tot` | Norma de la densidad de momentos (control numérico; debe ser 1). |
 
+### 7.3 `datos/elementos_finitos/ef_V0_*.csv` (elementos finitos)
+
+Una fila por radio, con los mismos nombres de columna que los CSV de la base (`E_*`, `eps*`, `r_*`, `Pout_*`, `S_*`, `Sp_*`, `Sr_tot_*`, `Sp_tot_*`). `rho_Rc_*` es la densidad electrónica total en la pared; la presión es $V_0 \times$ `rho_Rc`.
+
 ---
 
 ## 8. Cómo reproducir cada tabla y figura de la tesis
@@ -287,6 +318,7 @@ Desde `codigo/`. Los scripts de tablas y figuras leen por omisión los archivos 
 | Resultado de la tesis | Comando | Notas |
 |---|---|---|
 | Tabla 4.1 (átomo libre) | `python litio_confinado_hf.py --libre` | El límite de Hartree-Fock de la tabla sale de `python malla/hf_litio_confinado.py`. |
+| Tabla sin número de la Sec. 4.2 (partes de la energía) | `python partes_energia.py` | Cambio de cada parte respecto a $R_c = 15$ u.a. con $V_0 = 5$. |
 | Tabla 4.2 (malla / STO / Özmen) | `python tabla_ozmen.py` | Imprime la tabla en LaTeX y las diferencias con el límite. |
 | Tabla 4.3 (5 STO / 27 STO / malla) | `python malla/et_basis.py V0 Rc 0.02` | Un comando por cada pareja $(V_0, R_c)$; la columna «27 STO» es la línea `N=30`. |
 | Tabla 4.4 (continuidad en la pared) | `python tabla_continuidad.py` | |
@@ -294,8 +326,9 @@ Desde `codigo/`. Los scripts de tablas y figuras leen por omisión los archivos 
 | Tabla 4.6 (entropías, STO contra malla) | `python comparar_entropias_malla.py` | |
 | Tabla D.1 (verificación de la malla) | `python malla/hf_litio_confinado.py` | |
 | Tabla E.1 (entropías exactas del $1s$) | `python litio_confinado_hf.py --prueba-momentos` | |
-| Figuras 4.1 a 4.10 | `python figuras_tesis.py` | Escribe los PNG en `figuras/` con los nombres que usa `final.tex`. |
-| Prueba de la base en la malla (Sec. 4.2) | `python malla/base_sto.py 2s 5 2 0.02` | Cambiando configuración, $V_0$ y $R_c$. |
+| Cruces de $1s^2 2s$ y $1s^2 2p$ (Sec. 4.7) | `python elementos_finitos/cruces.py` | |
+| Figuras 4.1 a 4.11 | `python figuras_tesis.py` | Escribe los PNG en `figuras/` con los nombres que usa el `.tex` de la tesis. La Figura 2.1 está dibujada dentro del `.tex`. |
+| Prueba de la base en la malla (Sec. 4.3) | `python malla/base_sto.py 2s 5 2 0.02` | Cambiando configuración, $V_0$ y $R_c$. |
 | Hartree-Fock no restringido (Cap. 5) | `python malla/uhf.py 0 0` y `python malla/uhf.py 5 2` | Da $-2.4\times10^{-5}$ y $-1.5\times10^{-3}$ Hartree. |
 
 Correspondencia entre figuras y archivos:
@@ -305,13 +338,14 @@ Correspondencia entre figuras y archivos:
 | 4.1 | `fig_1_energia_total.png` | Energía del estado base y valores de Özmen *et al.* |
 | 4.2 | `fig_6_error_base.png` | Diferencia con el límite de Hartree-Fock |
 | 4.3 | `fig_2_energias_orbitales.png` | $\varepsilon_{1s}$ y $\varepsilon_{2s}$ |
-| 4.4 | `fig_3_radio_y_pout.png` | $\langle r\rangle$ y $P_{out}$ |
+| 4.4 | `fig_3_radio_y_pout.png` | $\langle r\rangle$ y $P_{out}$, con la base y sin ella |
 | 4.5 | `fig_4_optimizacion_zetas.png` | Exponentes óptimos del bloque $s$ |
 | 4.6 | `fig_5_presion_cuantica.png` | Presión por los dos métodos |
 | 4.7 | `fig_1_energia_total_2s_2p.png` | $1s^2 2s$, $1s^2 2p$ y energía de excitación |
 | 4.8 | `nubes_electronicas_Rc_10.0.png`, `..._Rc_1.0.png` | Mapas de densidad del electrón de valencia |
 | 4.9 | `fig_2_entropia_shannon.png` | $S_r$ de los orbitales |
-| 4.10 | `fig_7_entropia_momentos.png` | $S_p$, $S_r + S_p$ y la cota |
+| 4.10 | `fig_7a_entropia_momentos.png` | $S_p$ de los orbitales |
+| 4.11 | `fig_7b_suma_entropias.png` | $S_r + S_p$ y la cota |
 
 ---
 
@@ -322,6 +356,7 @@ cd codigo
 python pruebas.py                         # programa de STO (segundos)
 python malla/hf_litio_confinado.py        # programa de la malla (~3 min)
 python malla/entropias.py                 # transformada numérica en la malla
+python elementos_finitos/pruebas_ef.py    # programa de elementos finitos (~1 min)
 ```
 
 `pruebas.py` compara con resultados exactos o independientes y termina con código 0 si todo pasa:
@@ -380,14 +415,30 @@ En la malla, `hf_litio_confinado.py` define la clase `Malla(Z, Rc, V0, h)` y las
 ## 11. Limitaciones conocidas
 
 - **Error de la base con la barrera alta.** Las funciones de la base son suaves en todo el espacio y no pueden reproducir el salto que la pared produce en la segunda derivada de la función de onda, $[u''] = 2V_0\,u(R_c)$. Con $V_0 = 1$ el error respecto al límite de Hartree-Fock es de 1 a 9 mHartree, pero con $V_0 = 5$ llega a 0.1 Hartree para $1s^2 2s$ (en $R_c = 2$ u.a.). Para energías de referencia hay que usar la malla.
-- **Solo el litio en $1s^2 nl$.** El programa de STO está escrito para tres electrones en las configuraciones $1s^2 2s$ y $1s^2 2p$; no es un programa general de Hartree-Fock. El bloque $p$ solo tiene funciones con $n = 2$.
+- **Colas de los orbitales.** $P_{out}$ con la base sale alta en cavidades grandes, porque la cola casi no pesa en la energía y el optimizador no la cuida. Con $V_0 = 5$ y $R_c = 10$, $P_{out}(1s)$ es $5\times10^{-8}$ con la base y $1.4\times10^{-11}$ en la malla, y $P_{out}(2s)$ sale 13 veces más grande. Las subidas y bajadas de $P_{out}(1s)$ para $R_c > 3$ no son físicas. Para estas cantidades hay que usar la malla o los elementos finitos.
+- **Radios sin convergencia completa.** Con `conv = False` el ciclo no cumplió los dos criterios ($10^{-10}$ Hartree en la energía y $10^{-8}$ en la densidad) en 300 iteraciones. Para $1s^2 2s$ pasa en 14 de los 23 radios con $V_0 = 5$ y en 12 con $V_0 = 1$; para $1s^2 2p$, en 9 y en 2. Al repetirlos hasta la convergencia completa con los mismos exponentes la energía cambia a lo más $10^{-4}$ Hartree, mucho menos que el error de la base (Apéndice F.4 de la tesis).
+- **Solo el litio en $1s^2 nl$.** El programa de la tesis está escrito para tres electrones en las configuraciones $1s^2 2s$ y $1s^2 2p$; no es un programa general de Hartree-Fock. El bloque $p$ solo tiene funciones con $n = 2$.
 - **Sin correlación electrónica.** Es Hartree-Fock: en el átomo libre faltan unos 45 mHartree respecto a la energía exacta no relativista.
 - **Núcleo fijo en el centro** de la cavidad y potencial esférico.
-- **Varios mínimos en los exponentes.** Las curvas de los exponentes óptimos contra $R_c$ no son suaves; las cantidades físicas sí lo son.
+- **Varios mínimos en los exponentes.** Las curvas de los exponentes óptimos contra $R_c$ no son suaves. Las energías, los radios medios y la presión sí lo son, pero $P_{out}(1s)$ no (ver «Colas de los orbitales»).
 
 ---
 
-## 12. Referencias
+## 12. Átomos de helio a neón
+
+`codigo/atomos/` y `datos/atomos/` extienden el cálculo a los átomos de He a Ne: qué configuración es el estado base en cada radio, sin correlación electrónica y con ella. No son parte de la tesis. Cada programa explica su uso en el encabezado, y [`datos/atomos/README.md`](datos/atomos/README.md) dice qué programa escribe cada archivo. Los de correlación (`ci_*.py`, `radios_*.py`, `cc_abierta.py`, `brechas_ci.py`) necesitan además `pip install pyscf`.
+
+```bash
+cd codigo/atomos
+python verificar_barrido.py ../../datos/atomos/terminos.csv      # revisa las energías con Hellmann-Feynman
+mkdir -p salida
+python tablas_articulo_en.py ../../datos/atomos salida           # tablas
+python figuras_articulo_en.py ../../datos/atomos salida          # figuras
+```
+
+---
+
+## 13. Referencias
 
 - A. Özmen, B. Çakır, C. Demir y Y. Yakar, «Investigation of electronic structure of a lithium atom confined by a finite spherical cavity», *Physica B* **656**, 414775 (2023). Modelo y valores de comparación.
 - R. D. Cowan, *The Theory of Atomic Structure and Spectra*, University of California Press (1981). Energía media de configuración (cap. 6), símbolos 3-$j$ (cap. 5), ecuaciones radiales (cap. 7).
