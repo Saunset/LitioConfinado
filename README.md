@@ -18,6 +18,19 @@ La carpeta `codigo/atomos/` tiene aparte los programas para los átomos de helio
 
 Todo está en **unidades atómicas de Hartree** (longitudes en radios de Bohr, energías en Hartree).
 
+## Por dónde empezar
+
+| Si quieres | Empieza aquí |
+|---|---|
+| **Entender la física y el método** | [Teoría paso a paso](teoria/README.md): nueve lecciones cortas, cada una con un ejemplo en Python |
+| **Ver todas las cuentas** | [Notas en PDF](teoria/README.md#notas-completas-en-pdf), sin saltar pasos |
+| **Correr el código** | [Inicio rápido](#4-inicio-rápido) |
+| **Reproducir la tesis** | [Cada tabla y figura](#8-cómo-reproducir-cada-tabla-y-figura-de-la-tesis), con su comando |
+
+![Energías de las dos configuraciones](figuras/fig_1_energia_total_2s_2p.png)
+
+Al comprimir el átomo, la configuración $1s^22p$ llega a tener menos energía que $1s^22s$, pero solo entre dos radios. La [lección 9](teoria/09_resultados.md) explica por qué.
+
 ---
 
 ## Contenido
@@ -78,6 +91,8 @@ $$
 ```
 README.md                         este archivo
 requirements.txt                  bibliotecas de Python necesarias
+teoria/                           nueve lecciones, glosario y notas completas en pdf/
+ejemplos/                         un programa corto por lección; probar.py los corre todos
 codigo/
     litio_confinado_hf.py         PROGRAMA PRINCIPAL (base de STO): integrales, SCF, optimización, barrido
     pruebas.py                    pruebas rápidas del programa (unos segundos)
