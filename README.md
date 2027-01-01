@@ -245,7 +245,7 @@ Escribe cada orbital como $\psi = \frac{u(r)}{r}Y_{lm}$ y resuelve las ecuacione
 - **Malla logarítmica** $x = \ln r$ con paso $h = 0.02$ y $u = r^{1/2}y(x)$; $r_{min} = 10^{-10}$, $r_{max} = \max(50, R_c + 40)$. El radio $R_c$ cae exactamente en un punto.
 - **Segunda derivada** con la fórmula de cinco puntos (error $h^4$).
 - **Integrales** con la regla del trapecio en $x$, más la corrección de Euler-Maclaurin en los dos lugares donde el integrando tiene un quiebre: en $r' = r$ dentro de los potenciales de Hartree y en la pared.
-- **Cada ecuación** se resuelve por iteración inversa. Para $1s^2 2s$ la ortogonalidad entre los orbitales se impone con un sistema bordeado, y en cada ciclo se optimiza el ángulo de rotación $1s$–$2s$.
+- **Cada ecuación** se resuelve por iteración inversa. Para $1s^2 2s$ la ortogonalidad entre los orbitales se impone con un sistema bordeado, y en cada ciclo se optimiza el ángulo de rotación entre $1s$ y $2s$.
 - Como las ecuaciones no son lineales tienen varias soluciones; `barrido.py` prueba varios puntos de partida en cada radio y conserva la de menor energía con el número de nodos correcto.
 
 El único error es el de discretización: al pasar de $h = 0.02$ a $h = 0.01$ la energía cambia como mucho $7\times10^{-6}$ Hartree.
