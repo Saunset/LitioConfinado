@@ -30,7 +30,7 @@ Cada corchete actúa sobre un solo electrón y lo llamamos $\hat h(i)$. Las repu
 
 ## Empecemos con un solo electrón
 
-Si quitamos dos electrones queda el ion Li²⁺. Con la función de prueba $\psi=\sqrt{\zeta^3/\pi}\,e^{-\zeta r}$ todas las integrales se pueden hacer:
+Si quitamos dos electrones queda el ion Li²⁺. Con la función de prueba $`\psi=\sqrt{\zeta^3/\pi}\,e^{-\zeta r}`$ todas las integrales se pueden hacer:
 
 ```math
 E(\zeta)=\frac{\zeta^2}{2}-3\zeta+V_0\,e^{-2x}\,(1+2x+2x^2),\qquad x=\zeta R_c

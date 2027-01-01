@@ -55,32 +55,32 @@ Al comprimir el átomo, la configuración $1s^22p$ llega a tener menos energía 
 
 El hamiltoniano del átomo de litio ($Z = 3$, tres electrones) confinado es
 
-$$
-\hat H = \sum_{i=1}^{3}\left[-\tfrac12\nabla_i^2 - \frac{Z}{r_i} + V_c(r_i)\right] + \sum_{i<j}\frac{1}{|\mathbf r_i - \mathbf r_j|},
+```math
+\hat H = \sum_{i=1}^{3}\left[-\tfrac12\nabla_i^2 - \frac{Z}{r_i} + V_c(r_i)\right] + \sum_{i\lt j}\frac{1}{|\mathbf r_i - \mathbf r_j|},
 \qquad
-V_c(r) = \begin{cases} 0, & r < R_c \\ V_0, & r \ge R_c \end{cases}
-$$
+V_c(r) = \begin{cases} 0, & r \lt R_c \\ V_0, & r \ge R_c \end{cases}
+```
 
 Es el modelo de Özmen *et al.* (2023). Como la barrera es finita, los electrones pueden atravesarla (efecto túnel) y, si la cavidad es muy pequeña, el electrón de valencia sale de ella.
 
 Se estudian dos configuraciones, el estado base $1s^2 2s$ y la configuración excitada $1s^2 2p$, con el método de Hartree-Fock de capa abierta en la versión de **energía media de configuración** (Cowan, cap. 6):
 
-$$
+```math
 E_{av} = 2I_{1s} + I_{nl} + F^0(1s,1s) + 2F^0(1s,nl) - w_l\,G^l(1s,nl), \qquad w_l = \frac{1}{2l+1}
-$$
+```
 
 donde $I$ son las energías de un electrón (cinética, núcleo y confinamiento) y $F^k$, $G^k$ las integrales radiales de Slater. De pedir que $E_{av}$ sea mínima salen dos operadores de Fock, uno por subcapa:
 
-$$
+```math
 \hat F^{(1s)} = \hat h + \hat J_{1s} + \hat J_{nl} - \tfrac12 \tilde K_{nl}, \qquad
 \hat F^{(nl)} = \hat h + 2\hat J_{1s} - \tilde K_{1s}
-$$
+```
 
 **Qué se calcula** en función de $R_c$ (de 15 a 0.8 u.a.) para $V_0 = 1$ y $5$ Hartree:
 
 - energía total $E_{av}$ y energías orbitales $\varepsilon_{1s}$, $\varepsilon_{nl}$;
 - radio medio $\langle r\rangle$ y probabilidad de encontrar a cada electrón fuera de la cavidad, $P_{out}$;
-- presión sobre la pared, de dos formas: $P = V_0\,\rho(R_c)$ (teorema de Hellmann-Feynman) y $P = -\frac{1}{4\pi R_c^2}\frac{dE}{dR_c}$ (diferencias finitas);
+- presión sobre la pared, de dos formas: $`P = V_0\,\rho(R_c)`$ (teorema de Hellmann-Feynman) y $P = -\frac{1}{4\pi R_c^2}\frac{dE}{dR_c}$ (diferencias finitas);
 - entropías de Shannon en el espacio de posiciones, $S_r$, y de momentos, $S_p$, de cada orbital y de la densidad total, y la desigualdad de Białynicki-Birula y Mycielski, $S_r + S_p \ge 3(1+\ln\pi) \approx 6.434$;
 - la inversión de los niveles $2s$ y $2p$. En el límite de Hartree-Fock, $1s^2 2p$ es la configuración de menor energía solo **entre dos radios**: $0.749 \lt R_c \lt 2.788$ u.a. con $V_0 = 5$, y $1.533 \lt R_c \lt 2.194$ u.a. con $V_0 = 1$. En cavidades más chicas el orden normal regresa, porque el electrón de valencia ya está fuera. La correlación electrónica, que aquí no se calcula, puede mover estos radios.
 
@@ -294,7 +294,7 @@ Una fila por radio. El sufijo `_2s` se refiere a la configuración $1s^2 2s$ y `
 | `Pin_1s_*`, `Pout_1s_*`, `Pin_val_*`, `Pout_val_*` | Probabilidad de encontrar al electrón dentro y fuera de la cavidad. |
 | `Pout_tot_*` | Fracción de la carga total fuera de la cavidad, $(2P_{out}^{1s} + P_{out}^{val})/3$. |
 | `r_1s_*`, `r_val_*` | Radio medio $\langle r\rangle$ (u.a.). |
-| `P_HF_*` | Presión de Hellmann-Feynman, $V_0\,\rho(R_c)$ con la densidad total (Hartree/bohr³; 1 u.a. = 29 421 GPa). |
+| `P_HF_*` | Presión de Hellmann-Feynman, $`V_0\,\rho(R_c)`$ con la densidad total (Hartree/bohr³; 1 u.a. = 29 421 GPa). |
 | `P_HF_val_*` | La misma presión contando solo al electrón de valencia. |
 | `P_FD_*` | Presión por diferencias finitas de $E(R_c)$. |
 | `S_1s_*`, `S_val_*` | Entropía de Shannon en posiciones, $S_r$, del orbital $1s$ y del de valencia (el $2p$ promediado en $m$). |
@@ -376,7 +376,7 @@ python elementos_finitos/pruebas_ef.py    # programa de elementos finitos (~1 mi
 
 `pruebas.py` compara con resultados exactos o independientes y termina con código 0 si todo pasa:
 
-1. símbolos 3-j: $(0\,1\,1;000) = -1/\sqrt3$, $(1\,1\,2;000) = \sqrt{2/15}$, y los que deben anularse;
+1. símbolos 3-j: $`(0\,1\,1;000) = -1/\sqrt3`$, $`(1\,1\,2;000) = \sqrt{2/15}`$, y los que deben anularse;
 2. integrales de un STO $1s$: $T = \zeta^2/2$, $V^{nuc} = -Z\zeta$, y $V^{conf}$ contra integración numérica;
 3. integrales de dos electrones contra las fórmulas hidrogenoides: $F^0(1s,1s) = \tfrac58\zeta$, $F^0(1s,2p)$ y $G^1(1s,2p)$;
 4. el ion Li²⁺ ($E = -Z^2/2$) y el ion Li⁺ con un solo STO ($E = -(Z - 5/16)^2$);
@@ -429,7 +429,7 @@ En la malla, `hf_litio_confinado.py` define la clase `Malla(Z, Rc, V0, h)` y las
 
 ## 11. Limitaciones conocidas
 
-- **Error de la base con la barrera alta.** Las funciones de la base son suaves en todo el espacio y no pueden reproducir el salto que la pared produce en la segunda derivada de la función de onda, $[u''] = 2V_0\,u(R_c)$. Con $V_0 = 1$ el error respecto al límite de Hartree-Fock es de 1 a 9 mHartree, pero con $V_0 = 5$ llega a 0.1 Hartree para $1s^2 2s$ (en $R_c = 2$ u.a.). Para energías de referencia hay que usar la malla.
+- **Error de la base con la barrera alta.** Las funciones de la base son suaves en todo el espacio y no pueden reproducir el salto que la pared produce en la segunda derivada de la función de onda, $`[u''] = 2V_0\,u(R_c)`$. Con $V_0 = 1$ el error respecto al límite de Hartree-Fock es de 1 a 9 mHartree, pero con $V_0 = 5$ llega a 0.1 Hartree para $1s^2 2s$ (en $R_c = 2$ u.a.). Para energías de referencia hay que usar la malla.
 - **Colas de los orbitales.** $P_{out}$ con la base sale alta en cavidades grandes, porque la cola casi no pesa en la energía y el optimizador no la cuida. Con $V_0 = 5$ y $R_c = 10$, $P_{out}(1s)$ es $5\times10^{-8}$ con la base y $1.4\times10^{-11}$ en la malla, y $P_{out}(2s)$ es 15 veces el valor de los elementos finitos ($4.4\times10^{-4}$ contra $2.93\times10^{-5}$; la malla da $3.3\times10^{-5}$ porque a esos radios sus puntos están muy separados). Las subidas y bajadas de $P_{out}(1s)$ para $R_c \gt 3$ no son físicas. Para estas cantidades hay que usar la malla o los elementos finitos.
 - **Radios sin convergencia completa.** Con `conv = False` el ciclo no cumplió los dos criterios ($10^{-10}$ Hartree en la energía y $10^{-8}$ en la densidad) en 300 iteraciones. Para $1s^2 2s$ pasa en 14 de los 23 radios con $V_0 = 5$ y en 12 con $V_0 = 1$; para $1s^2 2p$, en 9 y en 2. Al repetirlos hasta la convergencia completa con los mismos exponentes la energía cambia a lo más $10^{-4}$ Hartree, mucho menos que el error de la base (Apéndice F.4 de la tesis).
 - **Solo el litio en $1s^2 nl$.** El programa de la tesis está escrito para tres electrones en las configuraciones $1s^2 2s$ y $1s^2 2p$; no es un programa general de Hartree-Fock. El bloque $p$ solo tiene funciones con $n = 2$.

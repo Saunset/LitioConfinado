@@ -84,7 +84,7 @@ Uno. Con los dos exponentes iguales, $8\zeta^3/(2\zeta)^3=1$: cada función base
 
 <details><summary>Respuesta</summary>
 
-Queda $V_0\,S_{\mu\nu}$. La pared cubre todo el espacio y solo suma $V_0$ a la energía de cada electrón.
+Queda $`V_0\,S_{\mu\nu}`$. La pared cubre todo el espacio y solo suma $V_0$ a la energía de cada electrón.
 
 </details>
 
