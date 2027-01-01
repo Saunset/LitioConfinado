@@ -474,3 +474,11 @@ Andrés Valenzuela Leyva — Licenciatura en Física, Universidad de Sonora.
 Si usas este código, cita la tesis:
 
 > A. Valenzuela Leyva, *Estudio de la Estructura Electrónica y Propiedades del Átomo de Litio Confinado mediante el Método de Hartree-Fock*, Tesis de Licenciatura en Física, Universidad de Sonora, Hermosillo, México (2026).
+
+---
+
+## Uso de inteligencia artificial
+
+Se usó inteligencia artificial (Claude, de Anthropic) para trabajar en los códigos de este repositorio: escribirlos, revisarlos, corregirlos y documentarlos. También se usó para preparar las lecciones, los ejemplos y las notas de teoría.
+
+Los resultados se pueden comprobar sin depender de ella: [`codigo/pruebas.py`](codigo/pruebas.py) compara el programa con casos de solución conocida, y las energías se calcularon con tres métodos independientes (base de Slater, malla radial y elementos finitos). Los dos que no usan base coinciden en $10^{-5}$ Hartree.
