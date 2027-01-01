@@ -14,8 +14,8 @@ En el litio libre $1s^22s$ tiene menos energía que $1s^22p$. Al comprimir el á
 
 | Barrera | $1s^22p$ es la de menor energía |
 |---|---|
-| $V_0=1$ | $1.533<R_c<2.194$ |
-| $V_0=5$ | $0.749<R_c<2.788$ |
+| $V_0=1$ | $1.533\lt R_c\lt 2.194$ |
+| $V_0=5$ | $0.749\lt R_c\lt 2.788$ |
 
 ![Energías de las dos configuraciones](../figuras/fig_1_energia_total_2s_2p.png)
 

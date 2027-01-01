@@ -12,7 +12,7 @@ El repositorio contiene tres programas independientes que resuelven el mismo pro
 |---|---|---|
 | **Base de STO** | `codigo/litio_confinado_hf.py` | Hartree-Fock-Roothaan con 10 orbitales tipo Slater cuyos exponentes se optimizan en cada radio. Todas las integrales son analíticas. Es el programa principal de la tesis. |
 | **Malla radial** | `codigo/malla/` | Las mismas ecuaciones resueltas sin funciones base, en una malla de puntos radiales. Da el límite de Hartree-Fock y sirve para medir el error de la base. |
-| **Elementos finitos** | `codigo/elementos_finitos/` | Otra solución sin funciones base, con una frontera de elemento justo en la pared. Coincide con la malla en $10^{-5}$ Hartree, también sirve para $R_c < 0.8$ y da los radios donde se cruzan $1s^2 2s$ y $1s^2 2p$. |
+| **Elementos finitos** | `codigo/elementos_finitos/` | Otra solución sin funciones base, con una frontera de elemento justo en la pared. Coincide con la malla en $10^{-5}$ Hartree, también sirve para $R_c \lt 0.8$ y da los radios donde se cruzan $1s^2 2s$ y $1s^2 2p$. |
 
 La carpeta `codigo/atomos/` tiene aparte los programas para los átomos de helio a neón ([sección 12](#12-átomos-de-helio-a-neón)), que no son parte de la tesis.
 
@@ -82,7 +82,7 @@ $$
 - radio medio $\langle r\rangle$ y probabilidad de encontrar a cada electrón fuera de la cavidad, $P_{out}$;
 - presión sobre la pared, de dos formas: $P = V_0\,\rho(R_c)$ (teorema de Hellmann-Feynman) y $P = -\frac{1}{4\pi R_c^2}\frac{dE}{dR_c}$ (diferencias finitas);
 - entropías de Shannon en el espacio de posiciones, $S_r$, y de momentos, $S_p$, de cada orbital y de la densidad total, y la desigualdad de Białynicki-Birula y Mycielski, $S_r + S_p \ge 3(1+\ln\pi) \approx 6.434$;
-- la inversión de los niveles $2s$ y $2p$. En el límite de Hartree-Fock, $1s^2 2p$ es la configuración de menor energía solo **entre dos radios**: $0.749 < R_c < 2.788$ u.a. con $V_0 = 5$, y $1.533 < R_c < 2.194$ u.a. con $V_0 = 1$. En cavidades más chicas el orden normal regresa, porque el electrón de valencia ya está fuera. La correlación electrónica, que aquí no se calcula, puede mover estos radios.
+- la inversión de los niveles $2s$ y $2p$. En el límite de Hartree-Fock, $1s^2 2p$ es la configuración de menor energía solo **entre dos radios**: $0.749 \lt R_c \lt 2.788$ u.a. con $V_0 = 5$, y $1.533 \lt R_c \lt 2.194$ u.a. con $V_0 = 1$. En cavidades más chicas el orden normal regresa, porque el electrón de valencia ya está fuera. La correlación electrónica, que aquí no se calcula, puede mover estos radios.
 
 ---
 
@@ -181,8 +181,8 @@ El diagrama completo está en `docs/diagrama_flujo.pdf`. En resumen:
 
 1. **Base** (`Basis`). Diez funciones $\phi_\mu = N_\mu r^{n-1} e^{-\zeta_\mu r} Y_{lm}$: cinco de tipo $s$ con $n = 1$ y cinco de tipo $p$ con $n = 2$. Los exponentes $\zeta_\mu$ son los parámetros que se optimizan.
 2. **Integrales de un electrón** (`one_electron_matrices`). Traslape $\mathbf S$, energía cinética $\mathbf T$, atracción nuclear $\mathbf V^{nuc}$ y confinamiento $\mathbf V^{conf}$; esta última es una función Gamma incompleta. Todas tienen fórmula cerrada (Apéndice B de la tesis).
-3. **Integrales de dos electrones** (`radial_eri`). Integrales radiales de Slater $R^k$ en forma cerrada; la parte angular son símbolos 3-$j$ con proyecciones nulas (`three_j_000`, Apéndice A).
-4. **Ciclo autoconsistente** (`scf_eav`). Parte de diagonalizar $\mathbf H^{core}$. Para $1s^2 2p$ se diagonaliza $\mathbf F^{(1s)}$ en el bloque $s$ y $\mathbf F^{(nl)}$ en el bloque $p$. Para $1s^2 2s$ los dos orbitales están en el mismo bloque y se usa el operador efectivo de Guest y Saunders. Termina cuando $|\Delta E| < 10^{-10}$ Hartree y el cambio RMS de la matriz de densidad es menor que $10^{-8}$.
+3. **Integrales de dos electrones** (`radial_eri`). Integrales radiales de Slater $R^k$ en forma cerrada; la parte angular son símbolos 3-j con proyecciones nulas (`three_j_000`, Apéndice A).
+4. **Ciclo autoconsistente** (`scf_eav`). Parte de diagonalizar $\mathbf H^{core}$. Para $1s^2 2p$ se diagonaliza $\mathbf F^{(1s)}$ en el bloque $s$ y $\mathbf F^{(nl)}$ en el bloque $p$. Para $1s^2 2s$ los dos orbitales están en el mismo bloque y se usa el operador efectivo de Guest y Saunders. Termina cuando $|\Delta E| \lt 10^{-10}$ Hartree y el cambio RMS de la matriz de densidad es menor que $10^{-8}$.
 5. **Optimización de los exponentes** (`StateOptimizer`, `_best_of`). Para cada radio se conserva la menor energía de tres estrategias, todas terminadas con SLSQP:
    - partir de los exponentes óptimos del radio anterior (cascada);
    - Evolución Diferencial con esos exponentes dentro de la población inicial;
@@ -376,7 +376,7 @@ python elementos_finitos/pruebas_ef.py    # programa de elementos finitos (~1 mi
 
 `pruebas.py` compara con resultados exactos o independientes y termina con código 0 si todo pasa:
 
-1. símbolos 3-$j$: $(0\,1\,1;000) = -1/\sqrt3$, $(1\,1\,2;000) = \sqrt{2/15}$, y los que deben anularse;
+1. símbolos 3-j: $(0\,1\,1;000) = -1/\sqrt3$, $(1\,1\,2;000) = \sqrt{2/15}$, y los que deben anularse;
 2. integrales de un STO $1s$: $T = \zeta^2/2$, $V^{nuc} = -Z\zeta$, y $V^{conf}$ contra integración numérica;
 3. integrales de dos electrones contra las fórmulas hidrogenoides: $F^0(1s,1s) = \tfrac58\zeta$, $F^0(1s,2p)$ y $G^1(1s,2p)$;
 4. el ion Li²⁺ ($E = -Z^2/2$) y el ion Li⁺ con un solo STO ($E = -(Z - 5/16)^2$);
@@ -430,7 +430,7 @@ En la malla, `hf_litio_confinado.py` define la clase `Malla(Z, Rc, V0, h)` y las
 ## 11. Limitaciones conocidas
 
 - **Error de la base con la barrera alta.** Las funciones de la base son suaves en todo el espacio y no pueden reproducir el salto que la pared produce en la segunda derivada de la función de onda, $[u''] = 2V_0\,u(R_c)$. Con $V_0 = 1$ el error respecto al límite de Hartree-Fock es de 1 a 9 mHartree, pero con $V_0 = 5$ llega a 0.1 Hartree para $1s^2 2s$ (en $R_c = 2$ u.a.). Para energías de referencia hay que usar la malla.
-- **Colas de los orbitales.** $P_{out}$ con la base sale alta en cavidades grandes, porque la cola casi no pesa en la energía y el optimizador no la cuida. Con $V_0 = 5$ y $R_c = 10$, $P_{out}(1s)$ es $5\times10^{-8}$ con la base y $1.4\times10^{-11}$ en la malla, y $P_{out}(2s)$ es 15 veces el valor de los elementos finitos ($4.4\times10^{-4}$ contra $2.93\times10^{-5}$; la malla da $3.3\times10^{-5}$ porque a esos radios sus puntos están muy separados). Las subidas y bajadas de $P_{out}(1s)$ para $R_c > 3$ no son físicas. Para estas cantidades hay que usar la malla o los elementos finitos.
+- **Colas de los orbitales.** $P_{out}$ con la base sale alta en cavidades grandes, porque la cola casi no pesa en la energía y el optimizador no la cuida. Con $V_0 = 5$ y $R_c = 10$, $P_{out}(1s)$ es $5\times10^{-8}$ con la base y $1.4\times10^{-11}$ en la malla, y $P_{out}(2s)$ es 15 veces el valor de los elementos finitos ($4.4\times10^{-4}$ contra $2.93\times10^{-5}$; la malla da $3.3\times10^{-5}$ porque a esos radios sus puntos están muy separados). Las subidas y bajadas de $P_{out}(1s)$ para $R_c \gt 3$ no son físicas. Para estas cantidades hay que usar la malla o los elementos finitos.
 - **Radios sin convergencia completa.** Con `conv = False` el ciclo no cumplió los dos criterios ($10^{-10}$ Hartree en la energía y $10^{-8}$ en la densidad) en 300 iteraciones. Para $1s^2 2s$ pasa en 14 de los 23 radios con $V_0 = 5$ y en 12 con $V_0 = 1$; para $1s^2 2p$, en 9 y en 2. Al repetirlos hasta la convergencia completa con los mismos exponentes la energía cambia a lo más $10^{-4}$ Hartree, mucho menos que el error de la base (Apéndice F.4 de la tesis).
 - **Solo el litio en $1s^2 nl$.** El programa de la tesis está escrito para tres electrones en las configuraciones $1s^2 2s$ y $1s^2 2p$; no es un programa general de Hartree-Fock. El bloque $p$ solo tiene funciones con $n = 2$.
 - **Sin correlación electrónica.** Es Hartree-Fock: en el átomo libre faltan unos 45 mHartree respecto a la energía exacta no relativista.
@@ -456,7 +456,7 @@ python figuras_articulo_en.py ../../datos/atomos salida          # figuras
 ## 13. Referencias
 
 - A. Özmen, B. Çakır, C. Demir y Y. Yakar, «Investigation of electronic structure of a lithium atom confined by a finite spherical cavity», *Physica B* **656**, 414775 (2023). Modelo y valores de comparación.
-- R. D. Cowan, *The Theory of Atomic Structure and Spectra*, University of California Press (1981). Energía media de configuración (cap. 6), símbolos 3-$j$ (cap. 5), ecuaciones radiales (cap. 7).
+- R. D. Cowan, *The Theory of Atomic Structure and Spectra*, University of California Press (1981). Energía media de configuración (cap. 6), símbolos 3-j (cap. 5), ecuaciones radiales (cap. 7).
 - A. Szabo y N. S. Ostlund, *Modern Quantum Chemistry*, Dover (1996). Método de Hartree-Fock y ecuaciones de Roothaan-Hall.
 - M. F. Guest y V. R. Saunders, *Mol. Phys.* **28**, 819 (1974). Operador efectivo de capa abierta.
 - C. Froese Fischer, *The Hartree-Fock Method for Atoms*, Wiley (1977). Hartree-Fock numérico.

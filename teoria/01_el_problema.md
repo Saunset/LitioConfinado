@@ -13,7 +13,7 @@
 Ponemos un átomo de litio en el centro de una esfera de radio $R_c$. Afuera de la esfera el potencial sube una altura $V_0$. Es un modelo sencillo de un átomo encerrado en una jaula molecular o sometido a presión. Como la pared tiene altura finita, los electrones pueden atravesarla.
 
 ```math
-V_c(r)=\begin{cases}0, & r<R_c\\ V_0, & r\ge R_c\end{cases}
+V_c(r)=\begin{cases}0, & r\lt R_c\\ V_0, & r\ge R_c\end{cases}
 ```
 
 Usamos unidades atómicas de Hartree: $\hbar=m_e=e=4\pi\varepsilon_0=1$. Las longitudes quedan en radios de Bohr (0.529 Å) y las energías en Hartree (27.21 eV).

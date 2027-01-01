@@ -17,10 +17,10 @@ Una configuración como $1s^22p$ no es un solo estado: el electrón $2p$ puede t
 La repulsión se desarrolla en polinomios de Legendre:
 
 ```math
-\frac1{r_{12}}=\sum_{k=0}^\infty\frac{r_<^k}{r_>^{k+1}}P_k(\cos\gamma)
+\frac1{r_{12}}=\sum_{k=0}^\infty\frac{r_{\lt}^k}{r_{\gt}^{k+1}}P_k(\cos\gamma)
 ```
 
-Aquí $r_<$ y $r_>$ son el menor y el mayor de $r_1$ y $r_2$, y $\gamma$ es el ángulo entre ellos. Al integrar los ángulos casi todos los términos se anulan:
+Aquí $r_{\lt}$ y $r_{\gt}$ son el menor y el mayor de $r_1$ y $r_2$, y $\gamma$ es el ángulo entre ellos. Al integrar los ángulos casi todos los términos se anulan:
 
 - en la parte directa solo queda $k=0$, con peso 1;
 - en el intercambio entre un $1s$ y un $nl$ solo queda $k=l$, con peso
